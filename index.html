@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오픈스트리트맵 거리 측정</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card">
+        <h1>거리 측정 앱</h1>
+        <p class="subtitle">
+          출발지와 도착지를 입력하면 OpenStreetMap 기반으로 총 거리를 확인할 수 있습니다.
+        </p>
+
+        <div class="field-group">
+          <label for="start">출발지</label>
+          <div class="input-wrap">
+            <input id="start" type="text" placeholder="예: 서울역" autocomplete="off" />
+            <ul id="start-suggestions" class="suggestions" aria-label="출발지 추천 목록"></ul>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="end">도착지</label>
+          <div class="input-wrap">
+            <input id="end" type="text" placeholder="예: 부산 해운대" autocomplete="off" />
+            <ul id="end-suggestions" class="suggestions" aria-label="도착지 추천 목록"></ul>
+          </div>
+        </div>
+
+        <button id="calculate-btn" type="button">거리 계산</button>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div id="result" class="result hidden">
+          <h2>총 거리</h2>
+          <p id="distance" class="distance"></p>
+          <a id="map-link" href="#" target="_blank" rel="noopener noreferrer">지도에서 보기</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
