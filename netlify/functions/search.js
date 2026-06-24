@@ -1,5 +1,3 @@
-const fetch = require('node-fetch');
-
 exports.handler = async function (event) {
   const query = event.queryStringParameters?.q || '';
   const limit = event.queryStringParameters?.limit || '5';

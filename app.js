@@ -54,8 +54,12 @@ async function searchPlaces(query, listEl, targetKey) {
   activeController = new AbortController();
 
   try {
-    const response = await fetch(`/.netlify/functions/search?q=${encodeURIComponent(query)}&limit=5`, {
+    const response = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=${encodeURIComponent(query)}&addressdetails=1`, {
       signal: activeController.signal,
+      headers: {
+        'Accept-Language': 'ko',
+        'User-Agent': 'distance-app/1.0',
+      },
     });
 
     if (!response.ok) {
@@ -79,7 +83,12 @@ async function searchPlaces(query, listEl, targetKey) {
 }
 
 async function geocodeText(text) {
-  const response = await fetch(`/.netlify/functions/search?q=${encodeURIComponent(text)}&limit=1`);
+  const response = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(text)}&addressdetails=1`, {
+    headers: {
+      'Accept-Language': 'ko',
+      'User-Agent': 'distance-app/1.0',
+    },
+  });
 
   if (!response.ok) {
     throw new Error('지오코딩 실패');
@@ -116,7 +125,7 @@ async function calculateDistance() {
     const end = selectedPlaces.end;
 
     const routeResponse = await fetch(
-      `/.netlify/functions/route?startLat=${start.lat}&startLon=${start.lon}&endLat=${end.lat}&endLon=${end.lon}`
+      `https://router.project-osrm.org/route/v1/driving/${start.lon},${start.lat};${end.lon},${end.lat}?overview=false`
     );
 
     if (!routeResponse.ok) {

@@ -1,5 +1,3 @@
-const fetch = require('node-fetch');
-
 exports.handler = async function (event) {
   const startLat = event.queryStringParameters?.startLat || '';
   const startLon = event.queryStringParameters?.startLon || '';
